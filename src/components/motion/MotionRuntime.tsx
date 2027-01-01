@@ -57,30 +57,35 @@ export function MotionRuntime() {
 
   useEffect(() => {
     const root = document.documentElement;
-    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-surface]"));
-    if (!sections.length) return;
-    const first = sections[0]?.dataset.surface;
-    if (first) root.dataset.surface = first;
-    // A thin band where the header sits.
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            const s = (entry.target as HTMLElement).dataset.surface;
-            if (s) root.dataset.surface = s;
-          }
-        }
-      },
-      { rootMargin: "-36px 0px -96% 0px", threshold: 0 },
-    );
-    sections.forEach((s) => io.observe(s));
+    const header = document.querySelector("header");
+    const theme = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    const colours = { dark: "#0a0a0a", light: "#f4f3ef" } as const;
+    let frame = 0;
 
-    const onScroll = () => root.toggleAttribute("data-scrolled", window.scrollY > 2);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+    // Whatever section sits directly under the navigation bar decides its light or dark treatment,
+    // and the browser's own top bar (theme-color) is tinted to match, so the two read as one.
+    const update = () => {
+      frame = 0;
+      root.toggleAttribute("data-scrolled", window.scrollY > 2);
+      const y = (header?.getBoundingClientRect().bottom ?? 60) + 2;
+      const under = document
+        .elementsFromPoint(window.innerWidth / 2, y)
+        .find((el) => !header?.contains(el))
+        ?.closest<HTMLElement>("[data-surface]");
+      const surface = under?.dataset.surface === "light" ? "light" : "dark";
+      if (root.dataset.surface !== surface) root.dataset.surface = surface;
+      if (theme && theme.content !== colours[surface]) theme.content = colours[surface];
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
     return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) cancelAnimationFrame(frame);
     };
   }, [pathname]);
 

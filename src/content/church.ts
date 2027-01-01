@@ -11,7 +11,12 @@ export const church = {
   fullName: "United Church of God International, Grace Arena Hamburg",
   shortName: "Grace Arena Hamburg",
   place: "Grace Arena · Hamburg",
-  url: "https://unitedchurchhamburg.com",
+  /**
+   * The public address of this site: used for link previews (WhatsApp, Facebook), the canonical
+   * address, the sitemap and search results. Set NEXT_PUBLIC_SITE_URL when the site moves to the
+   * church's own domain (unitedchurchhamburg.com still serves the old WordPress site).
+   */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://unitedchurchhamburg.netlify.app").replace(/\/$/, ""),
   description:
     "United Church of God, Grace Arena Hamburg: a Christian church in Hamburg committed to making disciples of all nations, that Christ might have the pre-eminence in all things.",
 

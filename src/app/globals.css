@@ -80,6 +80,8 @@
   --narrow: 44rem;
   --gutter: clamp(1.25rem, 0.5rem + 3.4vw, 3.5rem);
   --header-h: 4.25rem;
+  /* The bar's full height including the phone status-bar area: what content must clear. */
+  --nav-h: calc(var(--header-h) + env(safe-area-inset-top, 0px));
 
   /* Shape */
   --r-sm: 6px;
@@ -105,7 +107,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  scroll-padding-top: calc(var(--header-h) + 1rem);
+  scroll-padding-top: calc(var(--nav-h) + 1rem);
   background: var(--c-black);
 }
 
@@ -431,6 +433,7 @@ main > article {
 @media (max-width: 48rem) {
   :root {
     --header-h: 3.75rem;
+    --nav-h: calc(var(--header-h) + env(safe-area-inset-top, 0px));
   }
 }
 

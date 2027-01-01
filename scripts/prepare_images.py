@@ -55,7 +55,13 @@ def main() -> None:
         mark.thumbnail((int(size * 0.86), int(size * 0.86)), Image.LANCZOS)
         canvas.alpha_composite(mark, ((size - mark.size[0]) // 2, (size - mark.size[1]) // 2))
         canvas.convert("RGB").save(path)
-    print("brand/logo.png, icon.png, apple-icon.png")
+    # favicon.ico (16, 32 and 48 px): still the first file many apps, crawlers and search engines ask for.
+    ico = Image.new("RGBA", (256, 256), (255, 255, 255, 255))
+    mark = logo.copy()
+    mark.thumbnail((236, 236), Image.LANCZOS)
+    ico.alpha_composite(mark, ((256 - mark.size[0]) // 2, (256 - mark.size[1]) // 2))
+    ico.save(ROOT / "src" / "app" / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48)])
+    print("brand/logo.png, icon.png, apple-icon.png, favicon.ico")
 
 
 if __name__ == "__main__":

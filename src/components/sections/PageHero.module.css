@@ -3,7 +3,7 @@
   display: grid;
   align-items: end;
   min-height: min(92svh, 58rem);
-  padding-block: calc(var(--header-h) + var(--s-8)) var(--s-8);
+  padding-block: calc(var(--nav-h) + var(--s-8)) var(--s-8);
   background: radial-gradient(120% 90% at 20% 0%, #1c1c1c, var(--c-black) 60%);
   color: var(--c-white);
   overflow: hidden;

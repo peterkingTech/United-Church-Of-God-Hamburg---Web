@@ -6,6 +6,8 @@
   inset: 0 0 auto;
   /* Top layer: every section, animation and pinned sequence scrolls underneath the bar. */
   z-index: 100;
+  /* Room for the phone's status bar / notch when the page runs edge to edge (viewport-fit=cover). */
+  padding-top: env(safe-area-inset-top, 0px);
   color: var(--fg);
   transition: color var(--dur-3) var(--ease-out);
 }
@@ -13,12 +15,17 @@
 .header::before {
   content: "";
   position: absolute;
-  inset: 0;
-  height: var(--header-h);
+  /* Reaches well above the bar, so the strip some phone browsers show above the page
+     (behind their address bar) is covered by the bar's colour, not by scrolling content. */
+  top: -200px;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: var(--bg);
   border-bottom: 1px solid var(--bd);
   opacity: 0;
-  transition: opacity var(--dur-3) var(--ease-out), background-color var(--dur-3) var(--ease-out);
+  /* Appears instantly (a fade would let content show through); only the light/dark colour eases. */
+  transition: background-color var(--dur-2) var(--ease-out);
   pointer-events: none;
 }
 
@@ -134,7 +141,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: calc(var(--header-h) + var(--s-7)) var(--gutter) var(--s-7);
+  padding: calc(var(--header-h) + env(safe-area-inset-top, 0px) + var(--s-7)) var(--gutter) var(--s-7);
   background: radial-gradient(120% 80% at 100% 0%, #222, var(--c-black) 60%);
   color: var(--c-white);
   overflow-y: auto;

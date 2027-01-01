@@ -3,7 +3,7 @@
 /* ---------- Chapter bar ---------- */
 .chapters {
   position: sticky;
-  top: var(--header-h);
+  top: var(--nav-h);
   z-index: 20;
   background: rgb(244 243 239 / 0.9);
   backdrop-filter: blur(14px);
@@ -58,7 +58,7 @@
 
 .stickyCol {
   position: sticky;
-  top: calc(var(--header-h) + 5rem);
+  top: calc(var(--nav-h) + 5rem);
   display: grid;
   gap: var(--s-5);
   justify-items: start;
@@ -229,7 +229,7 @@
 /* ---------- Article (The Good News) ---------- */
 .articleHero {
   position: relative;
-  padding-block: calc(var(--header-h) + var(--s-9)) var(--s-9);
+  padding-block: calc(var(--nav-h) + var(--s-9)) var(--s-9);
   overflow: hidden;
   isolation: isolate;
   background: radial-gradient(110% 80% at 30% 0%, #1d1d1d, var(--c-black) 62%);
@@ -265,7 +265,7 @@
 .progress {
   position: fixed;
   /* Just beneath the navigation bar, which stays the top layer. */
-  inset: var(--header-h) 0 auto;
+  inset: var(--nav-h) 0 auto;
   z-index: 60;
   height: 3px;
   background: var(--c-sand);
@@ -392,7 +392,7 @@
 /* ---------- Visit ---------- */
 .visitHero {
   position: relative;
-  padding-top: calc(var(--header-h) + var(--s-8));
+  padding-top: calc(var(--nav-h) + var(--s-8));
   background: radial-gradient(110% 80% at 30% 0%, #1d1d1d, var(--c-black) 62%);
   color: var(--c-white);
   overflow: hidden;
