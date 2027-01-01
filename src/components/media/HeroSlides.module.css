@@ -1,0 +1,143 @@
+.wrap {
+  display: grid;
+  gap: var(--s-5);
+  width: 100%;
+}
+
+.viewport {
+  position: relative;
+  display: grid;
+  align-items: end;
+}
+
+.slide {
+  grid-area: 1 / 1;
+  align-self: end;
+  opacity: 0;
+  transform: scale(1.04) translateY(2%);
+  transition:
+    opacity 1400ms var(--ease-in-out),
+    transform 7000ms var(--ease-out);
+  pointer-events: none;
+}
+
+.active {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--c-white) !important;
+}
+
+.count {
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--c-grey-300);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.ticks {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tick {
+  position: relative;
+  display: block;
+  width: 2.5rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.tick::before,
+.fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 2px;
+  margin-top: -1px;
+  border-radius: 2px;
+}
+
+.tick::before {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.fill {
+  background: var(--c-sand);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.tickDone .fill,
+.tickOn .fill {
+  transform: scaleX(1);
+}
+
+.run {
+  animation: tick var(--dur) linear both;
+}
+
+@keyframes tick {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.pause {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--c-line-dark);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--c-white);
+  transition: background-color var(--dur-2) var(--ease-out);
+}
+
+.pause:hover {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.pause svg {
+  width: 1rem;
+  height: 1rem;
+}

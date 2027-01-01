@@ -1,0 +1,542 @@
+/* Shared layouts for the inner pages (About, The Good News, Community, Visit). */
+
+/* ---------- Chapter bar ---------- */
+.chapters {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 20;
+  background: rgb(244 243 239 / 0.9);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--c-line-light);
+}
+
+.chapters ul {
+  display: flex;
+  gap: var(--s-6);
+  margin-block: 0;
+  padding-block: 0;
+  padding-inline: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chapters ul::-webkit-scrollbar {
+  display: none;
+}
+
+.chapters a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding-block: 1rem;
+  border-bottom: 2px solid transparent;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: border-color var(--dur-2) var(--ease-out);
+}
+
+.chapters a span {
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  color: var(--c-sand-deep);
+}
+
+.chapters a:hover {
+  border-bottom-color: var(--c-ink);
+}
+
+/* ---------- Split (sticky left column) ---------- */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-9);
+  align-items: start;
+}
+
+.stickyCol {
+  position: sticky;
+  top: calc(var(--header-h) + 5rem);
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.faithStage {
+  width: min(100%, 22rem);
+  margin-top: var(--s-6);
+}
+
+.prose {
+  display: grid;
+  gap: var(--s-6);
+  align-content: start;
+}
+
+.subLabel {
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--c-line-light);
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-sand-deep);
+}
+
+/* ---------- Values ---------- */
+.values {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.values li {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding: var(--s-7) var(--s-5) 0 0;
+}
+
+.values li + li {
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--c-line-dark);
+}
+
+.values h3 {
+  font-size: var(--fs-xl);
+  color: var(--c-white);
+}
+
+.valueKey {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--c-sand);
+  margin-bottom: var(--s-3);
+}
+
+/* ---------- Beliefs ---------- */
+.beliefs {
+  display: grid;
+  gap: var(--s-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.beliefs li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: var(--s-4);
+  padding-bottom: var(--s-6);
+  border-bottom: 1px solid var(--c-line-light);
+}
+
+.beliefs li p {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+}
+
+.beliefNum {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.8rem;
+  line-height: 1.1;
+  color: var(--c-sand-deep);
+}
+
+/* ---------- Leadership ---------- */
+.leaderCard {
+  display: grid;
+  gap: var(--s-3);
+  justify-items: start;
+  max-width: 44rem;
+  padding-top: var(--s-6);
+  border-top: 1px solid var(--c-line-light);
+}
+
+.leaderCard h3 {
+  font-size: var(--fs-2xl);
+}
+
+.role {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-sand-deep);
+}
+
+.leaderQuote {
+  margin-bottom: var(--s-3);
+  font-size: var(--fs-xl);
+  color: var(--c-grey-700);
+}
+
+/* ---------- Community groups (cut-outs on the page, alternating) ---------- */
+.groups {
+  display: grid;
+  gap: clamp(3rem, 2rem + 5vw, 8rem);
+  margin: 0 0 var(--s-9);
+  padding: 0;
+  list-style: none;
+}
+
+.group {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: var(--s-8);
+  align-items: end;
+}
+
+.groupFlip {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+}
+
+.groupFlip .groupStage {
+  order: 2;
+}
+
+.groupText {
+  display: grid;
+  gap: var(--s-3);
+  padding-bottom: var(--s-6);
+  border-bottom: 1px solid var(--c-line-light);
+}
+
+.groupText h3 {
+  font-size: var(--fs-2xl);
+}
+
+.groupNum {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.4rem;
+  line-height: 1;
+  color: var(--c-sand-deep);
+}
+
+/* ---------- Article (The Good News) ---------- */
+.articleHero {
+  position: relative;
+  padding-block: calc(var(--header-h) + var(--s-9)) var(--s-9);
+  overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(110% 80% at 30% 0%, #1d1d1d, var(--c-black) 62%);
+}
+
+.articleHeroInner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.articleHeroInner :global(.eyebrow) {
+  color: var(--c-grey-300);
+}
+
+.byline {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  margin-top: var(--s-4);
+  font-size: var(--fs-sm);
+}
+
+.byline strong {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--c-white);
+}
+
+.progress {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 60;
+  height: 3px;
+  background: var(--c-sand);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: read linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .progress {
+    display: none;
+  }
+}
+
+@keyframes read {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.article {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.articleSection {
+  display: grid;
+  gap: var(--s-5);
+}
+
+.articleSection h2 {
+  font-size: var(--fs-xl);
+}
+
+.articleSection p {
+  font-size: var(--fs-md);
+  line-height: 1.8;
+  color: var(--c-ink);
+}
+
+.dropcap::first-letter {
+  float: left;
+  margin: 0.06em 0.12em 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 4.6em;
+  line-height: 0.8;
+  color: var(--c-sand-deep);
+}
+
+.reasonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reasonGrid li {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding-top: var(--s-5);
+  border-top: 2px solid var(--c-ink);
+}
+
+.reasonGrid h3 {
+  font-size: var(--fs-lg);
+}
+
+.reasonGrid p {
+  font-size: var(--fs-sm) !important;
+  color: var(--c-grey-700) !important;
+}
+
+.prayer {
+  display: grid;
+  gap: var(--s-5);
+  padding: clamp(2rem, 1rem + 4vw, 4.5rem);
+  border-radius: var(--r-md);
+}
+
+.prayer p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--fs-xl);
+  line-height: 1.35;
+  color: var(--c-white) !important;
+}
+
+.prayer :global(.eyebrow) {
+  color: var(--c-grey-300);
+  line-height: 1.4;
+}
+
+.signoff {
+  display: grid;
+  gap: 0.25rem;
+  font-size: var(--fs-lg);
+}
+
+.signoff span:first-child,
+.signoff span:nth-child(2) {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--c-grey-700);
+}
+
+.signName {
+  margin-top: var(--s-3);
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Visit ---------- */
+.visitHero {
+  position: relative;
+  padding-top: calc(var(--header-h) + var(--s-8));
+  background: radial-gradient(110% 80% at 30% 0%, #1d1d1d, var(--c-black) 62%);
+  color: var(--c-white);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.visitHeroGrid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--s-7);
+  align-items: end;
+}
+
+.visitHeroText {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  padding-bottom: var(--s-8);
+}
+
+.visitHeroText h1 {
+  max-width: 12ch;
+}
+
+.visitHeroText :global(.eyebrow) {
+  color: var(--c-grey-300);
+}
+
+.visitHeroCut {
+  align-self: end;
+}
+
+.mapActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+
+.route {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-line-dark);
+}
+
+.route li {
+  display: grid;
+  gap: var(--s-3);
+  align-content: start;
+  padding: var(--s-7) var(--s-5) 0 0;
+}
+
+.route li + li {
+  padding-left: var(--s-5);
+  border-left: 1px solid var(--c-line-dark);
+}
+
+.route h3 {
+  font-size: var(--fs-xl);
+  color: var(--c-white);
+}
+
+.routeNum {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--c-sand);
+}
+
+.routeIcon {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--c-white);
+}
+
+/* ---------- Shared CTA ---------- */
+.cta {
+  display: grid;
+  justify-items: center;
+  gap: var(--s-6);
+  text-align: center;
+}
+
+.ctaActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s-3);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 62rem) {
+  .split,
+  .group,
+  .groupFlip,
+  .visitHeroGrid {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+
+  .groupFlip .groupStage {
+    order: 0;
+  }
+
+  .stickyCol {
+    position: static;
+  }
+
+  .values,
+  .route {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .values li:nth-child(3),
+  .route li:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .reasonGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .visitHeroText {
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 36rem) {
+  .values,
+  .route {
+    grid-template-columns: 1fr;
+  }
+
+  .values li + li,
+  .route li + li {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .beliefs li {
+    grid-template-columns: 2.25rem 1fr;
+  }
+}

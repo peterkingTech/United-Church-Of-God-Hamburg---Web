@@ -1,0 +1,85 @@
+.stage {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  isolation: isolate;
+}
+
+.people {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.people img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.35));
+}
+
+/* Spotlight from above, behind the people. */
+.light {
+  position: absolute;
+  z-index: 0;
+  inset: -22% -18% -4%;
+  pointer-events: none;
+}
+
+.onDark .light {
+  background:
+    radial-gradient(38% 40% at 50% 38%, rgb(255 255 255 / 0.12), transparent 70%),
+    radial-gradient(55% 60% at 50% 50%, var(--t-glow), var(--t-deep) 48%, transparent 74%);
+  opacity: 0.95;
+}
+
+.onLight .light {
+  background:
+    radial-gradient(38% 40% at 50% 38%, rgb(255 255 255 / 0.9), transparent 70%),
+    radial-gradient(55% 60% at 50% 50%, var(--t-mist), var(--t-soft) 50%, transparent 74%);
+}
+
+/* Floor the people sit on. */
+.floor {
+  position: absolute;
+  z-index: 1;
+  left: 4%;
+  right: 4%;
+  bottom: -2.5%;
+  height: 9%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.onDark .floor {
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.14), transparent);
+}
+
+.onLight .floor {
+  background: radial-gradient(closest-side, rgb(10 10 10 / 0.28), transparent);
+}
+
+.onLight .people img {
+  filter: drop-shadow(0 24px 30px rgb(10 10 10 / 0.18));
+}
+
+.fade .people img {
+  -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+  filter: none;
+}
+
+.fade .floor {
+  display: none;
+}
+
+.plain .light {
+  background: radial-gradient(38% 40% at 50% 38%, rgb(255 255 255 / 0.1), transparent 70%);
+}
+
+/* The last few percent of every cut-out dissolve, so no trace of the original floor remains;
+   the floor shadow below grounds the group instead. */
+.people img {
+  -webkit-mask-image: linear-gradient(180deg, #000 91%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 91%, transparent 100%);
+}

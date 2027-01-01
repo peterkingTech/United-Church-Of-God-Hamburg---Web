@@ -1,0 +1,36 @@
+.scripture {
+  margin: 0;
+  display: grid;
+  gap: var(--s-5);
+}
+
+.rule {
+  display: block;
+  width: 4.5rem;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+
+.scripture blockquote {
+  margin: 0;
+}
+
+.scripture p {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  color: inherit;
+}
+
+.lg p {
+  font-size: var(--fs-2xl);
+  line-height: 1.12;
+}
+
+.md p {
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+}

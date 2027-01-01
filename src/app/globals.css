@@ -1,0 +1,660 @@
+/* ==========================================================================
+   United Church of God · Grace Arena Hamburg: design system (v2, monochrome)
+   Ink, ivory and warm greys with one restrained accent (sandstone) for small details;
+   the colour on the page comes from the people in the photographs.
+   Tokens → base → typography → layout → components → motion.
+   ========================================================================== */
+
+/* Tone colours are registered so gradients that use them can cross-fade when a new group takes the stage. */
+@property --tone-glow {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2a2a2a;
+}
+
+@property --tone-deep {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #141414;
+}
+
+/* A section washed in the colours of the group currently on stage (set by HeroSlides / PeopleScroller). */
+.tone-wash {
+  background:
+    radial-gradient(55% 65% at 74% 62%, var(--tone-glow), var(--tone-deep) 46%, transparent 78%),
+    radial-gradient(110% 80% at 25% 0%, #1d1d1d, var(--c-black) 62%);
+  transition:
+    --tone-glow 1600ms var(--ease-in-out),
+    --tone-deep 1600ms var(--ease-in-out);
+}
+
+:root {
+  /* Colour */
+  --c-black: #0a0a0a;
+  --c-ink: #111111;
+  --c-char: #1a1a1a;
+  --c-graphite: #262626;
+  --c-white: #ffffff;
+  --c-paper: #f4f3ef;
+  --c-stone: #e8e6e0;
+  --c-grey-700: #454545; /* secondary text on paper */
+  --c-grey-500: #5e5e5e; /* captions: 5.6:1 on ivory, 5.0:1 on stone */
+  --c-grey-300: #a8a8a8; /* secondary text on black */
+  --c-mist: rgb(255 255 255 / 0.74);
+  /* Accent, details only (dots, references, progress): never a fill or a brand colour. */
+  --c-sand: #c2a878; /* on dark: 8.6:1 */
+  --c-sand-deep: #7a6444; /* on light: 5.1:1 ivory, 4.5:1 stone */
+  --c-line-dark: rgb(255 255 255 / 0.14);
+  --c-line-light: rgb(10 10 10 / 0.12);
+
+  /* Typography */
+  --font-display: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --font-body: var(--font-inter), "Segoe UI", system-ui, sans-serif;
+
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-md: 1.1875rem;
+  --fs-lg: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.1vw, 2.1rem);
+  --fs-2xl: clamp(2.2rem, 1.4rem + 3vw, 4rem);
+  --fs-3xl: clamp(2.6rem, 1.3rem + 5vw, 5.75rem);
+  --fs-hero: clamp(2.7rem, 1.2rem + 5.6vw, 6.6rem);
+  --fs-mega: clamp(3.5rem, 1rem + 10vw, 11rem);
+
+  /* Spacing */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+  --s-9: 6rem;
+  --section-y: clamp(5.5rem, 3rem + 8vw, 11rem);
+
+  /* Layout */
+  --container: 80rem;
+  --narrow: 44rem;
+  --gutter: clamp(1.25rem, 0.5rem + 3.4vw, 3.5rem);
+  --header-h: 4.75rem;
+
+  /* Shape */
+  --r-sm: 6px;
+  --r-md: 14px;
+  --r-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms;
+  --dur-2: 320ms;
+  --dur-3: 700ms;
+  --dur-4: 1100ms;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  background: var(--c-black);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+html:has(.menu-open),
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--c-paper);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: 1.7;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--c-ink);
+  color: var(--c-white);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+[data-surface="dark"] :focus-visible,
+.surface-dark :focus-visible,
+dialog :focus-visible,
+html[data-surface="dark"] header :focus-visible,
+header:has(#mobile-menu:not([hidden])) :focus-visible {
+  outline-color: var(--c-white);
+}
+
+main:focus {
+  outline: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--r-pill);
+  background: var(--c-white);
+  color: var(--c-black);
+  font-weight: 700;
+  transform: translateY(-200%);
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+/* ---------- Typography ---------- */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+em {
+  font-style: italic;
+}
+
+.t-mega {
+  font-size: var(--fs-mega);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.t-hero {
+  font-size: var(--fs-hero);
+  line-height: 0.98;
+  letter-spacing: -0.05em;
+}
+
+.t-display {
+  font-size: var(--fs-3xl);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.t-h2 {
+  font-size: var(--fs-2xl);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.t-h3 {
+  font-size: var(--fs-xl);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+/* The accent voice: an italic serif set against the bold sans, for one or two words. */
+.t-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.t-lead {
+  font-size: var(--fs-lg);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+
+.t-small {
+  font-size: var(--fs-sm);
+}
+
+.t-muted {
+  color: var(--c-grey-700);
+}
+
+.surface-dark .t-muted {
+  color: var(--c-grey-300);
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--c-sand-deep);
+}
+
+[data-surface="dark"] .eyebrow::before,
+.surface-dark .eyebrow::before {
+  background: var(--c-sand);
+}
+
+.ref {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-sand-deep);
+}
+
+[data-surface="dark"] .ref,
+.surface-dark .ref {
+  color: var(--c-sand);
+}
+
+/* ---------- Surfaces ---------- */
+.surface-dark {
+  background: var(--c-black);
+  color: var(--c-white);
+}
+
+.surface-dark p {
+  color: var(--c-mist);
+}
+
+.surface-light {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+.surface-stone {
+  background: var(--c-stone);
+  color: var(--c-ink);
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: min(100% - 2 * var(--gutter), var(--container));
+  margin-inline: auto;
+}
+
+.narrow {
+  width: min(100% - 2 * var(--gutter), var(--narrow));
+  margin-inline: auto;
+}
+
+.section {
+  position: relative;
+  padding-block: var(--section-y);
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
+}
+
+.stack > * + * {
+  margin-top: var(--stack, var(--s-5));
+}
+
+/* The one section-head pattern used everywhere: eyebrow + title on the left, the lead on the
+   right sharing the same bottom line. Keeps alignment identical from page to page. */
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: var(--s-5) var(--s-8);
+  align-items: end;
+  margin-bottom: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+.head__title {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+}
+
+.head__aside {
+  display: grid;
+  gap: var(--s-5);
+  justify-items: start;
+  padding-bottom: 0.4rem;
+}
+
+.head__aside p {
+  color: var(--c-grey-700);
+}
+
+.surface-dark .head__aside p {
+  color: var(--c-mist);
+}
+
+.center {
+  text-align: center;
+  justify-items: center;
+}
+
+@media (max-width: 62rem) {
+  .head {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  --btn-bg: var(--c-ink);
+  --btn-fg: var(--c-white);
+  --btn-bd: var(--c-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.65rem;
+  border: 1px solid var(--btn-bd);
+  border-radius: var(--r-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    color var(--dur-2) var(--ease-out),
+    background-color var(--dur-2) var(--ease-out),
+    border-color var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out);
+}
+
+.btn svg {
+  width: 1.1em;
+  height: 1.1em;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.btn:hover svg {
+  transform: translateX(4px);
+}
+
+.btn:hover {
+  --btn-bg: var(--c-graphite);
+  --btn-bd: var(--c-graphite);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn--light {
+  --btn-bg: var(--c-white);
+  --btn-fg: var(--c-black);
+  --btn-bd: var(--c-white);
+}
+
+.btn--light:hover {
+  --btn-bg: var(--c-stone);
+  --btn-bd: var(--c-stone);
+}
+
+.btn--ghost {
+  --btn-bg: transparent;
+  --btn-fg: currentColor;
+  --btn-bd: currentColor;
+}
+
+.btn--ghost:hover {
+  --btn-bg: rgb(127 127 127 / 0.14);
+  --btn-bd: currentColor;
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  padding-block: 0.35rem;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--dur-2) var(--ease-out);
+}
+
+.link-arrow:hover {
+  background-size: 0 1px;
+  background-position: 100% 100%;
+}
+
+.link-arrow svg {
+  width: 1.05em;
+  height: 1.05em;
+  transition: transform var(--dur-2) var(--ease-out);
+}
+
+.link-arrow:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Pending content note ---------- */
+.pending {
+  display: grid;
+  place-items: center;
+  padding: var(--s-6);
+  border-top: 1px solid var(--c-line-light);
+  border-bottom: 1px solid var(--c-line-light);
+  color: var(--c-grey-500);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+.surface-dark .pending {
+  border-color: var(--c-line-dark);
+  color: var(--c-grey-300);
+}
+
+/* ---------- Film grain: cinematic texture for dark sections ---------- */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* ==========================================================================
+   Motion. Hidden start states apply only under html[data-motion], which the
+   runtime sets when JS runs and reduced motion is not requested.
+   ========================================================================== */
+
+html[data-motion] [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--dur-4) var(--ease-out),
+    transform var(--dur-4) var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 90ms);
+}
+
+html[data-motion] [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+span.words {
+  display: inline;
+}
+
+.word {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.14em;
+  vertical-align: top;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.word > span {
+  display: inline-block;
+}
+
+html[data-motion] [data-words] .word > span {
+  transform: translateY(110%);
+  transition: transform 1000ms var(--ease-out);
+  transition-delay: calc(var(--base, 0ms) + var(--i) * 55ms);
+}
+
+html[data-motion] [data-words].is-in .word > span {
+  transform: none;
+}
+
+/* Cut-out portraits rise onto their stage. */
+html[data-motion] [data-rise] {
+  opacity: 0;
+  transform: translateY(8%) scale(0.97);
+  transition:
+    opacity 1400ms var(--ease-out),
+    transform 1600ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 120ms);
+}
+
+html[data-motion] [data-rise].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Scroll-driven parallax: runs on the compositor where supported; static elsewhere. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-parallax] {
+      animation: parallax linear both;
+      animation-timeline: view();
+    }
+
+    [data-parallax="slow"] {
+      animation-name: parallax-slow;
+    }
+
+    [data-parallax="rise"] {
+      animation-name: parallax-rise;
+    }
+
+    @keyframes parallax {
+      from {
+        translate: 0 -6%;
+      }
+      to {
+        translate: 0 6%;
+      }
+    }
+
+    @keyframes parallax-slow {
+      from {
+        translate: 0 4%;
+      }
+      to {
+        translate: 0 -4%;
+      }
+    }
+
+    @keyframes parallax-rise {
+      from {
+        translate: 0 12%;
+      }
+      to {
+        translate: 0 -4%;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

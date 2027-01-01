@@ -1,0 +1,65 @@
+{
+  "choir": {
+    "base": "#6e1822",
+    "deep": "#2a0e11",
+    "glow": "#862732",
+    "soft": "#f5e0e3",
+    "mist": "#ebcbcf"
+  },
+  "children-youth": {
+    "base": "#2f4f7f",
+    "deep": "#0f1929",
+    "glow": "#2f4f7f",
+    "soft": "#e1e9f4",
+    "mist": "#cbd8eb"
+  },
+  "men": {
+    "base": "#3d4a5c",
+    "deep": "#161b22",
+    "glow": "#455468",
+    "soft": "#e6eaef",
+    "mist": "#d4dae3"
+  },
+  "women": {
+    "base": "#b08a4a",
+    "deep": "#271f11",
+    "glow": "#7a6033",
+    "soft": "#f3ede2",
+    "mist": "#eadfcd"
+  },
+  "group-1741": {
+    "base": "#dc2f0f",
+    "deep": "#2a120e",
+    "glow": "#863627",
+    "soft": "#f5e4e0",
+    "mist": "#ebd0cb"
+  },
+  "group-1750": {
+    "base": "#eb3c15",
+    "deep": "#2a130e",
+    "glow": "#863927",
+    "soft": "#f5e4e0",
+    "mist": "#ebd1cb"
+  },
+  "group-1760": {
+    "base": "#24244a",
+    "deep": "#121326",
+    "glow": "#393975",
+    "soft": "#e4e4f2",
+    "mist": "#cfcfe8"
+  },
+  "group-1767": {
+    "base": "#242448",
+    "deep": "#131325",
+    "glow": "#3a3a74",
+    "soft": "#e4e4f1",
+    "mist": "#cfd0e7"
+  },
+  "welcome-couple": {
+    "base": "#9454a2",
+    "deep": "#221325",
+    "glow": "#683b72",
+    "soft": "#efe4f1",
+    "mist": "#e3d0e7"
+  }
+}
