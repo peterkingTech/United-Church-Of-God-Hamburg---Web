@@ -14,9 +14,8 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--s-7);
   align-items: end;
+  padding-bottom: var(--s-6);
 }
 
 .heroText {
@@ -31,8 +30,8 @@
 }
 
 .heroText h1 {
-  max-width: 13ch;
-  font-size: clamp(2.6rem, 1rem + 4.6vw, 5.6rem);
+  max-width: 14ch;
+  font-size: clamp(2.8rem, 1rem + 5.2vw, 6.4rem);
 }
 
 .heroRef {
@@ -56,13 +55,7 @@
   margin-top: var(--s-4);
 }
 
-.heroSlides :global(img) {
-  max-height: 66svh;
-  width: auto !important;
-  margin-inline: auto;
-}
-
-/* The words lift away and the stage sinks slightly as the visitor scrolls on. */
+/* The words lift away as the visitor scrolls on. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
     .heroText {
@@ -71,11 +64,6 @@
       animation-range: 0 85svh;
     }
 
-    .heroSlides {
-      animation: hero-sink linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 100svh;
-    }
   }
 }
 
@@ -83,14 +71,6 @@
   to {
     opacity: 0;
     translate: 0 -10vh;
-  }
-}
-
-@keyframes hero-sink {
-  to {
-    opacity: 0.2;
-    translate: 0 8vh;
-    scale: 0.96;
   }
 }
 
@@ -283,19 +263,6 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 62rem) {
-  .heroGrid {
-    grid-template-columns: 1fr;
-    gap: var(--s-6);
-  }
-
-  .hero {
-    align-items: start;
-  }
-
-  .heroSlides :global(img) {
-    max-height: 38svh;
-  }
-
   .reasons {
     grid-template-columns: 1fr;
   }

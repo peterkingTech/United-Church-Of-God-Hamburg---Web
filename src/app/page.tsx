@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { church, goodNews, mission, vision } from "@/content/church";
-import { cutouts, familyScroll, heroSlides } from "@/content/cutouts";
+import { cutouts, familyScroll } from "@/content/cutouts";
 import { christmas2019 } from "@/content/photos";
 import { Words } from "@/components/motion/Words";
 import { Marquee } from "@/components/motion/Marquee";
@@ -10,7 +10,7 @@ import { Scripture } from "@/components/sections/Scripture";
 import { ValuesSequence } from "@/components/sections/ValuesSequence";
 import { VisitPanel } from "@/components/sections/VisitPanel";
 import { LightField } from "@/components/media/LightField";
-import { HeroSlides } from "@/components/media/HeroSlides";
+import { HeroVideo } from "@/components/media/HeroVideo";
 import { PeopleScroller } from "@/components/media/PeopleScroller";
 import { Stage } from "@/components/media/Stage";
 import { Film } from "@/components/media/Film";
@@ -23,9 +23,10 @@ const d = (n: number) => ({ "--d": n }) as React.CSSProperties;
 export default function HomePage() {
   return (
     <>
-      {/* 1 · Hero: generated light, words on the left, the church family on the right. */}
-      <section className={cx(s.hero, "grain tone-wash")} data-surface="dark" data-tone-host="" aria-labelledby="hero-title">
-        <LightField />
+      {/* 1 · Hero: a film of Hamburg full screen behind the words. (The church's groups appear further
+          down, in the pinned "One body and one Spirit" sequence.) */}
+      <section className={cx(s.hero, "grain")} data-surface="dark" aria-labelledby="hero-title">
+        <HeroVideo />
         <div className={cx("container", s.heroGrid)}>
           <div className={s.heroText}>
             <p className="eyebrow" data-reveal="" data-immediate="">
@@ -49,9 +50,6 @@ export default function HomePage() {
                 Who we are
               </Link>
             </div>
-          </div>
-          <div className={s.heroSlides} data-reveal="" data-immediate="" style={d(4)}>
-            <HeroSlides slides={heroSlides} />
           </div>
         </div>
         <a href="#welcome" className={s.scrollCue} aria-label="Scroll to the welcome">

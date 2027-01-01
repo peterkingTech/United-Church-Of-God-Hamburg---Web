@@ -37,8 +37,6 @@ export const cutouts = {
   welcomeCouple: { src: welcomeCouple, alt: "A smiling couple of the church", caption: "Welcome", tone: tones["welcome-couple"] },
 } satisfies Record<string, Cutout>;
 
-export const heroSlides: Cutout[] = [cutouts.choir, cutouts.childrenYouth, cutouts.women, cutouts.men];
-
 export const familyScroll: Cutout[] = [
   cutouts.choir,
   cutouts.childrenYouth,
