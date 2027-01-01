@@ -1,6 +1,6 @@
 """Removes the background from the church's group portraits.
 
-Reads originals from brand-source/website-2019/ (never modified) and writes transparent PNG
+Reads originals from brand-source/website-2019/ (never modified) and writes transparent WebP
 cut-outs to src/assets/cutouts/. Uses an ISNet / U2Net human-segmentation ONNX model (the models
 published with the open-source `rembg` project), refined with a guided filter so hair and
 edges stay soft.
@@ -201,7 +201,17 @@ def main(model_dir: str, only: str | None = None) -> None:
         scale = min(1.0, 2000 / max(h, w))
         if scale < 1:
             rgba = cv2.resize(rgba, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
-        cv2.imwrite(str(OUT / f"{slug}.png"), cv2.cvtColor(rgba, cv2.COLOR_RGBA2BGRA), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+        # WebP with transparency: about a tenth of the PNG size, so static hosting stays fast.
+        from PIL import Image
+
+        im = Image.fromarray(rgba, "RGBA")
+        im.thumbnail((1800, 1800), Image.LANCZOS)
+        im.save(OUT / f"{slug}.webp", "WEBP", quality=84, method=6, alpha_quality=90)
+        if slug == "choir":  # small PNG for the share image (the image renderer reads PNG)
+            og = im.copy()
+            og.thumbnail((700, 700), Image.LANCZOS)
+            (ROOT / "src" / "assets" / "og").mkdir(parents=True, exist_ok=True)
+            og.save(ROOT / "src" / "assets" / "og" / "choir.png", optimize=True)
         print(f"{slug}: {rgba.shape[1]}x{rgba.shape[0]} tone {tones[slug]['base']}")
 
     tones_path.write_text(json.dumps(tones, indent=2) + "\n", encoding="utf-8")

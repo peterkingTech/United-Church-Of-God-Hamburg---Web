@@ -65,7 +65,7 @@ export default function CommunityPage() {
           <div className="head">
             <div className="head__title">
               <p className="eyebrow" data-reveal="">
-                Christmas celebration · December 2019
+                Christmas celebration&nbsp;· December&nbsp;2019
               </p>
               <Words id="xmas-h" text="Celebrating _together._" className="t-display" />
             </div>

@@ -2,13 +2,16 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
+/** Generated once at build time (also required for the static export). */
+export const dynamic = "force-static";
+
 export const alt = "United Church of God · Grace Arena Hamburg: “That He might have the pre-eminence in all things.”";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /** Share preview: the words on the left, the choir (background removed) on the right, on black. */
 export default async function OpengraphImage() {
-  const choir = await readFile(join(process.cwd(), "src/assets/cutouts/choir.png"));
+  const choir = await readFile(join(process.cwd(), "src/assets/og/choir.png"));
   const choirSrc = `data:image/png;base64,${choir.toString("base64")}`;
 
   return new ImageResponse(

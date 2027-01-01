@@ -260,6 +260,27 @@
   margin-top: var(--s-8);
 }
 
+/* ---------- Phones: one left edge for everything ---------- */
+@media (max-width: 48rem) {
+  .longLabel {
+    display: none;
+  }
+
+  .closingContent {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .closingContent h2 {
+    max-width: none;
+  }
+
+  .closingActions,
+  .centerCta {
+    justify-content: flex-start;
+  }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 62rem) {
   .heroGrid {

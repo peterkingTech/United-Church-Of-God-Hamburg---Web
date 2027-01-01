@@ -29,7 +29,7 @@ export default function HomePage() {
         <div className={cx("container", s.heroGrid)}>
           <div className={s.heroText}>
             <p className="eyebrow" data-reveal="" data-immediate="">
-              {church.name} · Grace Arena Hamburg
+              <span className={s.longLabel}>{church.name} · </span>Grace Arena Hamburg
             </p>
             <h1 id="hero-title" className="t-hero">
               <span className="sr-only">
@@ -143,7 +143,7 @@ export default function HomePage() {
           <div className="head">
             <div className="head__title">
               <p className="eyebrow" data-reveal="">
-                Christmas celebration · December 2019
+                Christmas celebration&nbsp;· December&nbsp;2019
               </p>
               <Words id="film-title" text="Worship, song and _celebration._" className="t-display" />
             </div>

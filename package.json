@@ -9,7 +9,8 @@
     "start": "next start -p 3300",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "images": "python scripts/prepare_images.py"
+    "images": "python scripts/prepare_images.py",
+    "build:static": "node scripts/build-static.mjs"
   },
   "dependencies": {
     "next": "16.5.3",

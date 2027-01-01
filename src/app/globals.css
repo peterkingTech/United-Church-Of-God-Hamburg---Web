@@ -79,7 +79,7 @@
   --container: 80rem;
   --narrow: 44rem;
   --gutter: clamp(1.25rem, 0.5rem + 3.4vw, 3.5rem);
-  --header-h: 4.75rem;
+  --header-h: 4.25rem;
 
   /* Shape */
   --r-sm: 6px;
@@ -298,8 +298,9 @@ em {
 
 .eyebrow {
   display: inline-flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.75rem;
+  text-wrap: balance;
   font-family: var(--font-body);
   font-size: var(--fs-xs);
   font-weight: 600;
@@ -309,6 +310,8 @@ em {
 
 .eyebrow::before {
   content: "";
+  flex: none;
+  margin-top: 0.36em;
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
@@ -375,6 +378,15 @@ section[id] {
   scroll-margin-top: 4rem;
 }
 
+/* The soft colour washes behind the people reach past the section edges by design; clip them so
+   phones never scroll sideways. (clip, unlike hidden, creates no scroll container: sticky still works.) */
+main > section,
+main > header,
+main > nav,
+main > article {
+  overflow-x: clip;
+}
+
 .stack > * + * {
   margin-top: var(--stack, var(--s-5));
 }
@@ -413,6 +425,13 @@ section[id] {
 .center {
   text-align: center;
   justify-items: center;
+}
+
+/* A slimmer navigation bar on phones. */
+@media (max-width: 48rem) {
+  :root {
+    --header-h: 3.75rem;
+  }
 }
 
 @media (max-width: 62rem) {
@@ -524,6 +543,13 @@ section[id] {
   color: var(--c-grey-500);
   font-size: var(--fs-sm);
   text-align: center;
+}
+
+@media (max-width: 48rem) {
+  .pending {
+    place-items: start;
+    text-align: left;
+  }
 }
 
 .surface-dark .pending {

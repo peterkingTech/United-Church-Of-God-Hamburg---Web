@@ -4,7 +4,8 @@
   --bd: transparent;
   position: fixed;
   inset: 0 0 auto;
-  z-index: 50;
+  /* Top layer: every section, animation and pinned sequence scrolls underneath the bar. */
+  z-index: 100;
   color: var(--fg);
   transition: color var(--dur-3) var(--ease-out);
 }
@@ -16,8 +17,6 @@
   height: var(--header-h);
   background: var(--bg);
   border-bottom: 1px solid var(--bd);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
   opacity: 0;
   transition: opacity var(--dur-3) var(--ease-out), background-color var(--dur-3) var(--ease-out);
   pointer-events: none;
@@ -28,7 +27,8 @@
 }
 
 :global(html[data-scrolled]) .header {
-  --bg: rgb(10 10 10 / 0.72);
+  /* Solid, not see-through: content passes under the bar, never shows through it. */
+  --bg: var(--c-black);
   --bd: var(--c-line-dark);
 }
 
@@ -37,7 +37,7 @@
 }
 
 :global(html[data-scrolled][data-surface="light"]) .header {
-  --bg: rgb(244 243 239 / 0.82);
+  --bg: var(--c-paper);
   --bd: var(--c-line-light);
 }
 

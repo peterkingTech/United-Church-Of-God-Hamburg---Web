@@ -1,13 +1,13 @@
 import type { StaticImageData } from "next/image";
-import choir from "@/assets/cutouts/choir.png";
-import childrenYouth from "@/assets/cutouts/children-youth.png";
-import men from "@/assets/cutouts/men.png";
-import women from "@/assets/cutouts/women.png";
-import group1741 from "@/assets/cutouts/group-1741.png";
-import group1750 from "@/assets/cutouts/group-1750.png";
-import group1760 from "@/assets/cutouts/group-1760.png";
-import group1767 from "@/assets/cutouts/group-1767.png";
-import welcomeCouple from "@/assets/cutouts/welcome-couple.png";
+import choir from "@/assets/cutouts/choir.webp";
+import childrenYouth from "@/assets/cutouts/children-youth.webp";
+import men from "@/assets/cutouts/men.webp";
+import women from "@/assets/cutouts/women.webp";
+import group1741 from "@/assets/cutouts/group-1741.webp";
+import group1750 from "@/assets/cutouts/group-1750.webp";
+import group1760 from "@/assets/cutouts/group-1760.webp";
+import group1767 from "@/assets/cutouts/group-1767.webp";
+import welcomeCouple from "@/assets/cutouts/welcome-couple.webp";
 import tones from "./cutout-tones.json";
 
 /** Backdrop shades taken from the photo's own dominant clothing colour (scripts/cutouts.py). */

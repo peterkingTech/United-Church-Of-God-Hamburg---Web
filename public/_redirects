@@ -1,0 +1,8 @@
+# Netlify redirects (used by the static build; the Next.js server build has the same rules in next.config.ts).
+# Old WordPress addresses -> new pages. "!" forces the rule although "/" itself exists.
+/  page_id=54   /about      301!
+/  page_id=39   /visit      301!
+/  page_id=928  /community  301!
+/gallery        /community  301
+/contact        /visit      301
+/salvation      /good-news  301

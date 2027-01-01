@@ -13,7 +13,7 @@ export function Logo({ className, onNavigate }: { className?: string; onNavigate
   return (
     <Link href="/" className={cx(styles.logo, className)} aria-label="United Church of God, Grace Arena Hamburg: home" onClick={onNavigate}>
       <span className={styles.mark}>
-        <Image src={logo} alt="" sizes="44px" priority />
+        <Image src={logo} alt="" sizes="32px" priority />
       </span>
       <span className={styles.type} aria-hidden="true">
         <TypewriterName text="United Church of God" className={styles.name} />

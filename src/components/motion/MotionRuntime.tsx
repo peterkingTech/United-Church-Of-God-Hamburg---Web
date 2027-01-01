@@ -75,7 +75,7 @@ export function MotionRuntime() {
     );
     sections.forEach((s) => io.observe(s));
 
-    const onScroll = () => root.toggleAttribute("data-scrolled", window.scrollY > 24);
+    const onScroll = () => root.toggleAttribute("data-scrolled", window.scrollY > 2);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
