@@ -92,7 +92,7 @@ export default function GoodNewsPage() {
       </article>
 
       <section className="section surface-dark grain" data-surface="dark" aria-labelledby="gn-next">
-        <div className={cx("narrow", s.cta)}>
+        <div className={cx("container", s.cta)}>
           <Words id="gn-next" text="Come and worship _with us._" className="t-display" />
           <div className={s.ctaActions} data-reveal="">
             <Link href="/visit" className="btn btn--light">

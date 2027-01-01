@@ -11,7 +11,7 @@ export function Footer() {
       <div className="container">
         <p className={styles.verse}>
           <span>
-            That He might have the <span className="t-serif">pre-eminence</span> in all things.
+            That He might have the <span className="t-serif nowrap">pre-eminence</span> in all things.
           </span>
           <span className="ref">{vision.reference}</span>
         </p>

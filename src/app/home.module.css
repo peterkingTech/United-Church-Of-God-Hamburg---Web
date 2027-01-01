@@ -199,7 +199,6 @@
 
 .centerCta {
   display: flex;
-  justify-content: center;
   margin-top: var(--s-7);
 }
 
@@ -217,19 +216,17 @@
   position: relative;
   z-index: 1;
   display: grid;
-  justify-items: center;
+  justify-items: start;
   gap: var(--s-7);
-  text-align: center;
 }
 
 .closingContent h2 {
-  max-width: 10ch;
+  max-width: 12ch;
 }
 
 .closingActions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
   gap: var(--s-3);
 }
 
@@ -246,19 +243,6 @@
     display: none;
   }
 
-  .closingContent {
-    justify-items: start;
-    text-align: left;
-  }
-
-  .closingContent h2 {
-    max-width: none;
-  }
-
-  .closingActions,
-  .centerCta {
-    justify-content: flex-start;
-  }
 }
 
 /* ---------- Responsive ---------- */

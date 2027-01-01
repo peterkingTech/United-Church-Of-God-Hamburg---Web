@@ -67,6 +67,9 @@
     position: sticky;
     top: 0;
     display: grid;
+    /* One column exactly as wide as the screen: the wide moving row must not widen it
+       (that pushed the section heading off to the right). */
+    grid-template-columns: minmax(0, 1fr);
     align-content: center;
     gap: var(--s-5);
     min-height: 100svh;

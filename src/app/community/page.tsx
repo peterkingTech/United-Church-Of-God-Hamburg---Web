@@ -81,7 +81,7 @@ export default function CommunityPage() {
       </section>
 
       <section className="section surface-stone" data-surface="light" aria-labelledby="join-h">
-        <div className={cx("narrow", s.cta)}>
+        <div className={cx("container", s.cta)}>
           <Words id="join-h" text="There is a place _for you._" className="t-display" />
           <div className={s.ctaActions} data-reveal="">
             <Link href="/visit" className="btn">

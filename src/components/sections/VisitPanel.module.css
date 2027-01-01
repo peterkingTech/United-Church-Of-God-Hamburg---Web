@@ -84,6 +84,8 @@
 .row3 .row {
   grid-template-columns: 1fr;
   gap: var(--s-4);
+  /* Columns share the tallest one's height; keep every column's content at the top, not stretched. */
+  align-content: start;
 }
 
 @media (max-width: 62rem) {

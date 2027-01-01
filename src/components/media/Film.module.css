@@ -1,37 +1,10 @@
-.film {
-  position: relative;
-}
-
 .video {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
   max-height: 88svh;
   object-fit: cover;
   background: var(--c-char);
-}
-
-.toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: var(--s-5);
-  padding: 0.55rem 1.1rem 0.55rem 0.8rem;
-  border: 1px solid var(--c-line-dark);
-  border-radius: var(--r-pill);
-  background: transparent;
-  color: var(--c-white);
-  font-size: var(--fs-sm);
-  font-weight: 600;
-  transition: background-color var(--dur-2) var(--ease-out);
-}
-
-.toggle:hover {
-  background: rgb(255 255 255 / 0.1);
-}
-
-.toggle svg {
-  width: 1rem;
-  height: 1rem;
 }
 
 @media (max-width: 48rem) {
