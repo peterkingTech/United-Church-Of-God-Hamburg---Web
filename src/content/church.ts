@@ -38,6 +38,21 @@ export const church = {
   social: [] as { label: string; href: string }[],
 
   pastor: { name: "Pastor S. Enofe" },
+
+  /**
+   * Legal details for the Impressum (§ 5 DDG) and privacy policy. Only the church can supply these;
+   * while they are null the pages show "[wird ergänzt]".
+   */
+  legal: {
+    /** Legal name of the body running the site, e.g. the registered association (e.V.). */
+    name: null as string | null,
+    /** Person(s) authorised to represent it (e.g. the board). */
+    representedBy: null as string | null,
+    /** If registered: court and number, e.g. "Amtsgericht Hamburg, VR 12345". */
+    register: null as string | null,
+    /** Person responsible for the content (§ 18 Abs. 2 MStV), with address. */
+    contentResponsible: null as string | null,
+  },
 } as const;
 
 export const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Osterrade 12, Hamburg")}`;

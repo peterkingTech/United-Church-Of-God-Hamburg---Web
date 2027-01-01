@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { vision } from "@/content/church";
 import { cx } from "@/lib/cx";
+import { keepHyphenated } from "@/lib/keepWords";
 import styles from "./ValuesSequence.module.css";
 
 /**
@@ -55,7 +56,7 @@ export function ValuesSequence() {
               {vision.reference}
             </p>
             <p className={styles.statement} data-reveal="">
-              {vision.statement}
+              {keepHyphenated(vision.statement)}
             </p>
             <div className={styles.rail} aria-hidden="true">
               <span />

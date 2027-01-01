@@ -98,6 +98,20 @@
   color: var(--c-grey-300);
 }
 
+.legal {
+  display: flex;
+  gap: var(--s-5);
+}
+
+.legal a {
+  color: var(--c-grey-300);
+  transition: color var(--dur-2) var(--ease-out);
+}
+
+.legal a:hover {
+  color: var(--c-white);
+}
+
 .toTop {
   display: inline-flex;
   align-items: center;

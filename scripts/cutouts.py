@@ -207,11 +207,7 @@ def main(model_dir: str, only: str | None = None) -> None:
         im = Image.fromarray(rgba, "RGBA")
         im.thumbnail((1800, 1800), Image.LANCZOS)
         im.save(OUT / f"{slug}.webp", "WEBP", quality=84, method=6, alpha_quality=90)
-        if slug == "choir":  # small PNG for the share image (the image renderer reads PNG)
-            og = im.copy()
-            og.thumbnail((700, 700), Image.LANCZOS)
-            (ROOT / "src" / "assets" / "og").mkdir(parents=True, exist_ok=True)
-            og.save(ROOT / "src" / "assets" / "og" / "choir.png", optimize=True)
+        # The link-preview image is built from these cut-outs by scripts/og_image.py.
         print(f"{slug}: {rgba.shape[1]}x{rgba.shape[0]} tone {tones[slug]['base']}")
 
     tones_path.write_text(json.dumps(tones, indent=2) + "\n", encoding="utf-8")

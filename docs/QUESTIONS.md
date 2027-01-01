@@ -7,7 +7,7 @@ These are the answers needed before launch. Where the site currently shows a "to
 1. **Service times.** On which days and at what times are services held? Are there other regular meetings, such as Bible study, prayer meetings or youth?
 2. **Contact.** Which phone number and email address should be published?
 3. **Full address.** Is **Osterrade 12, Hamburg** current? What is the postcode? Is there a building name, floor, or entrance a first-time visitor needs to know?
-4. **Impressum and Datenschutz.** German law (§ 5 DDG, GDPR) requires both pages. Who is the legally responsible person or body (for example an e.V. and its board), and what are its registered address and contact? If the church is a registered association, what is its register number?
+4. **Impressum and Datenschutz.** German law (§ 5 DDG, GDPR) requires both pages. Both are now built (`/impressum`, `/datenschutz`) and show "[wird ergänzt]" where details are missing. Who is the legally responsible person or body (for example an e.V. and its board), and what are its registered address and contact? If the church is a registered association, what is its register number? If the church belongs to a church body with its own data-protection law, the privacy text must say so.
 5. **Approval of wording changes.** Please confirm these changes:
    - The vision verse is cited as **Colossians 1:18**; the old site said 1:8.
    - Spelling is corrected in Pastor Enofe's message (Saviour, damnation, declared, beloved, fulfilled, called, vineyard). The wording is otherwise unchanged.

@@ -47,16 +47,29 @@ export function Words({ text, as: Tag = "h2", className, delay = 0, immediate, i
   );
 }
 
-/** Splits on spaces and marks words inside _underscores_ as italic. */
+/**
+ * Splits on spaces and marks words inside _underscores_ as italic. An italic phrase is kept as one
+ * unbreakable unit (words joined by a no-break space), so a name like "Grace Arena" never splits
+ * across two lines.
+ */
 function splitWords(text: string): { word: string; italic: boolean }[] {
   const out: { word: string; italic: boolean }[] = [];
-  let open = false;
+  let phrase: string[] | null = null;
   for (const raw of text.split(/\s+/).filter(Boolean)) {
     const opens = raw.startsWith("_");
     const closes = raw.endsWith("_") && (raw.length > 1 || !opens);
-    if (opens) open = true;
-    out.push({ word: raw.replace(/_/g, ""), italic: open });
-    if (closes) open = false;
+    const word = raw.replace(/_/g, "");
+    if (opens) phrase = [];
+    if (phrase) {
+      phrase.push(word);
+      if (closes) {
+        out.push({ word: phrase.join("\u00a0"), italic: true });
+        phrase = null;
+      }
+    } else {
+      out.push({ word, italic: false });
+    }
   }
+  if (phrase) out.push({ word: phrase.join("\u00a0"), italic: true });
   return out;
 }

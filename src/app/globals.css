@@ -551,6 +551,7 @@ main > article {
 @media (max-width: 48rem) {
   .pending {
     place-items: start;
+    padding-inline: 0;
     text-align: left;
   }
 }

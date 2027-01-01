@@ -9,7 +9,8 @@
   /* Room for the phone's status bar / notch when the page runs edge to edge (viewport-fit=cover). */
   padding-top: env(safe-area-inset-top, 0px);
   color: var(--fg);
-  transition: color var(--dur-3) var(--ease-out);
+  /* No colour transition: text and bar swap light/dark in the same instant. A fade would pass both
+     through the same grey halfway and make the navigation unreadable for a moment. */
 }
 
 .header::before {
@@ -24,8 +25,7 @@
   background: var(--bg);
   border-bottom: 1px solid var(--bd);
   opacity: 0;
-  /* Appears instantly (a fade would let content show through); only the light/dark colour eases. */
-  transition: background-color var(--dur-2) var(--ease-out);
+  /* Appears and changes colour instantly (see .header). */
   pointer-events: none;
 }
 

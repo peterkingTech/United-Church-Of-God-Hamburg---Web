@@ -8,6 +8,7 @@ import { Stage } from "@/components/media/Stage";
 import { Words } from "@/components/motion/Words";
 import { Icon } from "@/components/ui/Icon";
 import { cx } from "@/lib/cx";
+import { keepHyphenated } from "@/lib/keepWords";
 import s from "../inner.module.css";
 
 export const metadata: Metadata = {
@@ -78,7 +79,7 @@ export default function AboutPage() {
             </div>
             <div className="head__aside">
               <p className="t-lead" data-reveal="">
-                {vision.statement}
+                {keepHyphenated(vision.statement)}
               </p>
             </div>
           </div>

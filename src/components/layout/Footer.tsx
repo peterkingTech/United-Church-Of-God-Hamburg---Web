@@ -66,6 +66,10 @@ export function Footer() {
           <p>
             © {year} {church.fullName}
           </p>
+          <nav aria-label="Legal" className={styles.legal}>
+            <Link href="/impressum">Impressum</Link>
+            <Link href="/datenschutz">Datenschutz</Link>
+          </nav>
           <a href="#main" className={styles.toTop}>
             Back to top <Icon name="arrow-up" />
           </a>
